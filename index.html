@@ -21,7 +21,6 @@
 
   <!-- Dynamic Island nav -->
   <nav class="island" id="island" aria-label="Main">
-    <a href="#home" class="island-brand fw-bold text-decoration-none">YA</a>
     <ul class="island-links list-unstyled d-none d-md-flex mb-0 gap-1">
       <li><a href="#home" class="active">Home</a></li>
       <li><a href="#about">About</a></li>
@@ -104,59 +103,94 @@
         <div class="row g-3 skill-grid">
           <div class="col-12 col-md-6 col-xl-4">
             <article class="skill">
-              <h3>Frontend</h3>
+              <div class="skill-head">
+                <h3>Frontend</h3>
+                <span class="skill-badge"><i></i>Advanced</span>
+              </div>
               <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
             </article>
           </div>
           <div class="col-12 col-md-6 col-xl-4">
             <article class="skill">
-              <h3>UI frameworks</h3>
+              <div class="skill-head">
+                <h3>UI frameworks</h3>
+                <span class="skill-badge"><i></i>Advanced</span>
+              </div>
               <div class="chips"><span>Bootstrap</span><span>Tailwind CSS</span></div>
             </article>
           </div>
           <div class="col-12 col-md-6 col-xl-4">
             <article class="skill">
-              <h3>Backend</h3>
+              <div class="skill-head">
+                <h3>Backend</h3>
+                <span class="skill-badge"><i></i>Advanced</span>
+              </div>
               <div class="chips"><span>Laravel</span></div>
             </article>
           </div>
           <div class="col-12 col-md-6 col-xl-6">
             <article class="skill">
-              <h3>CMS development</h3>
+              <div class="skill-head">
+                <h3>CMS development</h3>
+                <span class="skill-badge"><i></i>Advanced</span>
+              </div>
               <div class="chips"><span>WordPress</span><span>Elementor</span></div>
             </article>
           </div>
-          <div class="col-12 col-xl-6">
-            <article class="skill skill-note">
-              <h3>Proficiency levels</h3>
-              <p class="text-secondary mb-0">Not listed in my CV, so none are shown. Add them here if you want them.</p>
+          <div class="col-12 col-md-6 col-xl-6">
+            <article class="skill skill-ai">
+              <div class="skill-head">
+                <h3>AI Expert</h3>
+                <span class="skill-badge"><i></i>Advanced</span>
+              </div>
+              <div class="skill-ai-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <circle cx="8" cy="10" r="2.2"/>
+                  <circle cx="8" cy="20" r="2.2"/>
+                  <circle cx="8" cy="30" r="2.2"/>
+                  <circle cx="20" cy="15" r="2.2"/>
+                  <circle cx="20" cy="25" r="2.2"/>
+                  <circle cx="32" cy="20" r="2.8" fill="currentColor"/>
+                  <line x1="10.2" y1="10" x2="17.8" y2="15"/>
+                  <line x1="10.2" y1="20" x2="17.8" y2="15"/>
+                  <line x1="10.2" y1="20" x2="17.8" y2="25"/>
+                  <line x1="10.2" y1="30" x2="17.8" y2="25"/>
+                  <line x1="22.2" y1="15" x2="29.2" y2="20"/>
+                  <line x1="22.2" y1="25" x2="29.2" y2="20"/>
+                </svg>
+              </div>
+              <div class="chips"><span>AI Integration</span><span>Prompt Engineering</span></div>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
+    <!-- EXPERIENCE — Career Spotlight -->
     <section id="experience" class="section">
       <div class="container-xxl">
         <h2 class="big-h split mb-5">Experience</h2>
-        <ol class="timeline list-unstyled">
-          <li class="tl-item">
-            <span class="tl-dot">01</span>
-            <div class="row g-3">
-              <div class="col-md-4">
-                <p class="text-accent fw-semibold mb-1">June 2026 – Present</p>
-                <p class="text-secondary small">Dhaka</p>
-              </div>
-              <div class="col-md-8">
-                <h3 class="tl-title">Junior Software Engineer</h3>
-                <p class="tl-co">World Academy for Research &amp; Development (WARD)</p>
-                <p class="text-secondary mb-0">[Add responsibilities and achievements — your CV lists only the role and
-                  start date.]</p>
-              </div>
+        <div class="spotlight">
+          <div class="spotlight-glow" aria-hidden="true"></div>
+          <div class="spotlight-num reveal-spotlight">01</div>
+          <div class="spotlight-body">
+            <div class="spotlight-meta reveal-spotlight">
+              <span class="spotlight-duration">June 2026 — Present</span>
+              <span class="spotlight-loc">Dhaka, Bangladesh</span>
+              <span class="spotlight-status"><i></i>Currently employed</span>
             </div>
-          </li>
-        </ol>
+            <h3 class="spotlight-role reveal-spotlight">Junior Software Engineer</h3>
+            <p class="spotlight-co reveal-spotlight">World Academy for Research &amp; Development <span class="spotlight-co-tag">WARD</span></p>
+            <div class="spotlight-resp reveal-spotlight">
+              <p>Building responsive websites and web applications using HTML, CSS, JavaScript, Bootstrap, Laravel, and WordPress as part of the WARD engineering team.</p>
+              <p>Developing front-end interfaces, CMS-based solutions, and maintaining web platforms aligned with modern responsive standards.</p>
+            </div>
+            <div class="spotlight-stack reveal-spotlight">
+              <span class="spotlight-stack-label">Day-to-day stack</span>
+              <span class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Laravel</span><span>WordPress</span></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

@@ -32,12 +32,9 @@
     gsap.from('.project', { y: 60, opacity: 0, stagger: .15, duration: .9, scrollTrigger: { trigger: '#projects .row', start: 'top 80%' } });
     gsap.from('.c-card', { y: 30, opacity: 0, stagger: .08, scrollTrigger: { trigger: '.contact .row', start: 'top 85%' } });
 
-    /* Timeline progress line */
-    const tlEl = $('.timeline');
-    const line = document.createElement('span');
-    line.className = 'tl-line';
-    tlEl.appendChild(line);
-    gsap.to(line, { height: '100%', ease: 'none', scrollTrigger: { trigger: tlEl, start: 'top 70%', end: 'bottom 60%', scrub: true } });
+    /* Career spotlight entrance */
+    gsap.from('.spotlight-num', { x: -80, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.spotlight', start: 'top 78%' } });
+    gsap.from('.reveal-spotlight', { y: 35, opacity: 0, stagger: .1, duration: .85, ease: 'power3.out', scrollTrigger: { trigger: '.spotlight', start: 'top 78%' } });
 
     /* Subtle parallax on the giant background word */
     gsap.to('.hero-bg', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -68,6 +65,11 @@
     c.style.setProperty('--mx', e.clientX - r.left + 'px');
     c.style.setProperty('--my', e.clientY - r.top + 'px');
   }));
+
+  /* ---- AI Expert icon subtle float ---- */
+  if (!reduce) {
+    gsap.to('.skill-ai-icon', { y: -4, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  }
 
   /* ---- Portrait reveal: real photo clipped by a lagging, wobbling circle ---- */
   const portrait = $('#portrait');

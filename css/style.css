@@ -12,14 +12,17 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px
+    scroll-padding-top: 90px;
+    overflow-x: hidden;
+    max-width: 100%
 }
 
 body {
     background: var(--bg);
     color: #fff;
     font-family: var(--body);
-    overflow-x: hidden
+    overflow-x: hidden;
+    max-width: 100%
 }
 
 .text-secondary {
@@ -94,8 +97,11 @@ a {
 .island {
     position: fixed;
     top: 14px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
     z-index: 1500;
     display: flex;
     align-items: center;
@@ -105,15 +111,14 @@ a {
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--line);
     border-radius: 28px;
-    padding: .4rem .5rem .4rem 1.1rem;
+    padding: .4rem 1.1rem;
     max-width: calc(100vw - 24px);
-    flex-wrap: wrap;
-    justify-content: space-between
+    flex-wrap: nowrap;
+    justify-content: center
 }
 
 .island-brand {
-    color: var(--red);
-    letter-spacing: .05em
+    display: none
 }
 
 .island-links a {
@@ -193,8 +198,55 @@ a {
 
 @media(max-width:767.98px) {
     .island {
-        width: calc(100vw - 24px);
-        min-width: 0
+        left: auto;
+        right: 14px;
+        margin: 0;
+        width: auto;
+        min-width: 0;
+        max-width: calc(100vw - 28px);
+        flex-direction: row;
+        align-items: center;
+        padding: .35rem;
+        border-radius: 22px
+    }
+
+    .island-links {
+        display: none !important
+    }
+
+    .island-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: auto;
+        width: 210px;
+        max-width: calc(100vw - 28px);
+        margin: 0;
+        background: rgba(16, 16, 16, .95);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 0;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .4)
+    }
+
+    .island-menu.open {
+        max-height: 340px;
+        padding: .35rem
+    }
+
+    .island-menu a {
+        padding: .65rem .9rem;
+        border-top: none;
+        border-radius: 10px;
+        font-size: .9rem
+    }
+
+    .island-menu a:hover,
+    .island-menu a:active {
+        background: rgba(255, 255, 255, .07);
+        color: #fff
     }
 }
 
@@ -408,12 +460,69 @@ a {
     opacity: 1
 }
 
+.skill-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    position: relative
+}
+
 .skill h3 {
     font-family: var(--disp);
     font-weight: 400;
-    font-size: 2rem;
-    margin-bottom: 1.2rem;
-    position: relative
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    margin: 0;
+    position: relative;
+    line-height: 1.1
+}
+
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .3rem .75rem;
+    border: 1px solid var(--red);
+    border-radius: 50rem;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--red);
+    background: rgba(229, 9, 32, .08);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background .25s, color .25s
+}
+
+.skill-badge i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red)
+}
+
+.skill:hover .skill-badge {
+    background: var(--red);
+    color: #fff
+}
+
+.skill:hover .skill-badge i {
+    background: #fff
+}
+
+.skill-ai-icon {
+    color: var(--red);
+    margin-bottom: 1rem;
+    opacity: .85;
+    transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s
+}
+
+.skill-ai:hover .skill-ai-icon {
+    transform: scale(1.12) rotate(-4deg);
+    opacity: 1
 }
 
 .chips {
@@ -439,58 +548,191 @@ a {
     border-style: dashed
 }
 
-/* Timeline */
-.timeline {
+/* Career Spotlight (Experience) */
+.spotlight {
     position: relative;
-    padding-left: 3.5rem
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--red);
+    border-radius: 6px;
+    padding: clamp(1.8rem, 5vw, 3.5rem);
+    background: linear-gradient(135deg, rgba(229, 9, 32, .14), rgba(16, 16, 16, .2) 55%, var(--bg));
+    min-height: 340px
 }
 
-.timeline::before {
-    content: "";
+.spotlight-glow {
     position: absolute;
-    left: 1.1rem;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--line)
+    top: -30%;
+    right: -10%;
+    width: 60%;
+    height: 140%;
+    background: radial-gradient(ellipse, rgba(229, 9, 32, .22), transparent 65%);
+    pointer-events: none;
+    filter: blur(6px)
 }
 
-.tl-line {
-    position: absolute;
-    left: 1.1rem;
-    top: 0;
-    width: 1px;
-    background: var(--red);
-    height: 0
-}
-
-.tl-dot {
-    position: absolute;
-    left: -3.5rem;
-    top: 0;
-    width: 2.3rem;
-    height: 2.3rem;
-    border-radius: 50%;
-    background: var(--red);
-    display: grid;
-    place-items: center;
-    font-size: .8rem;
-    font-weight: 600
-}
-
-.tl-item {
-    position: relative
-}
-
-.tl-title {
+.spotlight-num {
     font-family: var(--disp);
     font-weight: 400;
-    font-size: clamp(1.8rem, 4vw, 3rem)
+    font-size: clamp(7rem, 22vw, 16rem);
+    line-height: .82;
+    color: var(--red);
+    opacity: .92;
+    position: absolute;
+    top: clamp(.5rem, 2vw, 1.5rem);
+    right: clamp(1rem, 3vw, 2.5rem);
+    z-index: 0;
+    pointer-events: none;
+    letter-spacing: -.04em
 }
 
-.tl-co {
+.spotlight-body {
+    position: relative;
+    z-index: 1;
+    max-width: 640px
+}
+
+.spotlight-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.4rem;
+    font-size: .85rem
+}
+
+.spotlight-duration {
     color: var(--red);
+    font-weight: 600;
+    letter-spacing: .02em
+}
+
+.spotlight-loc {
+    color: var(--mute)
+}
+
+.spotlight-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: #fff;
+    font-weight: 500
+}
+
+.spotlight-status i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 3px rgba(229, 9, 32, .25);
+    animation: pulse-status 2.4s ease-in-out infinite
+}
+
+@keyframes pulse-status {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(229, 9, 32, .25) }
+    50% { box-shadow: 0 0 0 7px rgba(229, 9, 32, .06) }
+}
+
+.spotlight-role {
+    font-family: var(--disp);
+    font-weight: 400;
+    font-size: clamp(2rem, 5.5vw, 3.5rem);
+    line-height: .95;
+    margin-bottom: .6rem;
+    text-transform: uppercase
+}
+
+.spotlight-co {
+    color: #fff;
+    font-weight: 600;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    margin-bottom: 1.6rem;
+    line-height: 1.4
+}
+
+.spotlight-co-tag {
+    display: inline-block;
+    margin-left: .5rem;
+    padding: .15rem .6rem;
+    border: 1px solid var(--red);
+    border-radius: 50rem;
+    color: var(--red);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    vertical-align: middle
+}
+
+.spotlight-resp {
+    margin-bottom: 1.6rem
+}
+
+.spotlight-resp p {
+    color: var(--mute);
+    margin-bottom: .7rem;
+    max-width: 58ch;
+    line-height: 1.6
+}
+
+.spotlight-resp p:last-child {
+    margin-bottom: 0
+}
+
+.spotlight-stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line)
+}
+
+.spotlight-stack-label {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--mute);
     font-weight: 600
+}
+
+.spotlight-stack .chips {
+    margin: 0
+}
+
+.spotlight-stack .chips span {
+    font-size: .78rem;
+    padding: .3rem .75rem
+}
+
+@media(max-width:575.98px) {
+    .spotlight {
+        padding: 1.5rem 1.3rem
+    }
+
+    .spotlight-num {
+        font-size: 5rem;
+        top: .5rem;
+        right: .8rem;
+        opacity: .4
+    }
+
+    .spotlight-meta {
+        gap: .6rem 1rem;
+        font-size: .78rem
+    }
+
+    .spotlight-co-tag {
+        display: block;
+        margin-left: 0;
+        margin-top: .3rem;
+        width: fit-content
+    }
+
+    .spotlight-stack .chips span {
+        font-size: .72rem;
+        padding: .25rem .6rem
+    }
 }
 
 /* Projects */
@@ -659,25 +901,28 @@ a.c-card:hover {
 }
 
 @media(max-width:400px) {
-    .island-brand {
-        font-size: .9rem
-    }
-
     .hand {
         font-size: 1.5rem
     }
 
-    .tl-dot {
-        left: -3rem
+    .spotlight-num {
+        font-size: 4rem;
+        top: .4rem;
+        right: .6rem
     }
 
-    .timeline {
-        padding-left: 3rem
+    .spotlight {
+        padding: 1.3rem 1rem
     }
 
-    .miles li,
-    .process li {
-        gap: 1rem
+    .spotlight-meta {
+        font-size: .72rem;
+        gap: .4rem .8rem
+    }
+
+    .skill-badge {
+        font-size: .6rem;
+        padding: .25rem .55rem
     }
 }
 
