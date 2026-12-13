@@ -4,7 +4,7 @@
     --bg2: #101010;
     --red: #E50920;
     --red2: #B90D20;
-    --mute: #A0A0A0;
+    --mute: #ffffff;
     --line: rgba(255, 255, 255, .12);
     --disp: 'Anton', 'Impact', sans-serif;
     --body: 'Inter', system-ui, sans-serif
@@ -276,6 +276,14 @@ a {
     user-select: none;
     white-space: nowrap
 }
+@media (max-width: 767px) {
+    .hero-bg {
+       transform: translate(0%, -625%) !important;
+    }
+    .hero-left {
+        margin-top: 70px;
+    }
+}
 
 .hero-grid {
     position: relative;
@@ -323,9 +331,11 @@ a {
 .stat-n {
     font-family: var(--disp);
     font-size: 2.6rem;
-    color: var(--red);
+    color: var(--mute);
     line-height: 1;
-    min-width: 4.5rem
+    min-width: 4.5rem;
+    display: flex;
+    justify-content: end;
 }
 
 .stat-l {
